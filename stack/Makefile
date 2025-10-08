@@ -1,5 +1,5 @@
 CC = gcc
-CFLAG = -Wall -Wextra -g
+CFLAGS = -Wall -Wextra -g -O2
 OBJ = main.o stack.o
 TARGET = program
 

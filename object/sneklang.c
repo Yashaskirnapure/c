@@ -117,6 +117,4 @@ int snek_lang(snek_object_t* obj){
 		default:
 			return -1;
 	}
-
-
 }
