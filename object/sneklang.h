@@ -1,3 +1,6 @@
+#ifndef SNEKLANG_H
+#define SNEKLANG_H
+
 #include <stddef.h>
 #include <stdbool.h>
 
@@ -40,5 +43,8 @@ snek_object_t* new_snek_float(float value);
 snek_object_t* new_snek_string(char* string);
 snek_object_t* new_snek_vector3(snek_object_t* x, snek_object_t* y, snek_object_t* z);
 snek_object_t* new_snek_array(int size);
-bool snek_array_set(snek_object_t *array, size_t index, snek_object_t *value);
-snek_object_t *snek_array_get(snek_object_t *array, size_t index);
+bool snek_array_set(snek_object_t* array, size_t index, snek_object_t* value);
+snek_object_t *snek_array_get(snek_object_t* array, size_t index);
+int snek_length(snek_object_t* obj);
+
+#endif

@@ -82,3 +82,41 @@ snek_object_t* new_snek_array(int size){
 
 	return obj;
 }
+
+bool snek_array_set(snek_object_t* array, size_t index, snek_object_t* value){
+	if(!array || !value) return false;
+	if(array->kind != ARRAY) return false;
+	if(array->data.v_array->size <= index) return false;
+
+	array->data.v_array->elements[index] = value;
+	return true;
+}
+
+snek_object_t* snek_array_get(snek_object_t* array, size_t index){
+	if(!array) return false;
+	if(array->kind != ARRAY) return false;
+	if(array->data.v_array->size <= index) return false;
+
+	return array->data.v_array->elements[index];
+}
+
+int snek_lang(snek_object_t* obj){
+	if(!obj) return -1;
+
+	switch(obj->kind){
+		case INTEGER:
+			return 1;
+		case FLOAT:
+			return 1;
+		case STRING:
+			return strlen(obj->data.v_string);
+		case VECTOR3:
+			return 3;
+		case ARRAY:
+			return obj->data.v_array->size;
+		default:
+			return -1;
+	}
+
+
+}
